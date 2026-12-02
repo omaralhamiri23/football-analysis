@@ -10,6 +10,10 @@ My goal is to learn how to work with real data and to build a small app that sho
 
 I first built this project in a practice repo, and now I am rebuilding it here from the start, typing every line myself. I used an AI assistant for help when I got stuck.
 
+## Data
+
+The player numbers are in the file players.csv (goals and matches for 8 players, season 2025/26). I took the numbers from football stats websites, so they may not be exact.
+
 ## Daily steps
 
 ### Day 1 (2 December 2026)
