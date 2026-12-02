@@ -7,3 +7,5 @@ This is a small project where I compare 8 football players by their goals and ma
 This is my third project, after Carbon-footprint-tracker (www.rectifygo.com) and my Columbia University summer Pre-College project.
 
 My goal is to learn how to work with real data and to build a small app that shows how players compare.
+
+I first built this project in a practice repo, and now I am rebuilding it here from the start, typing every line myself. I got help from an AI assistant to fix my mistakes.
