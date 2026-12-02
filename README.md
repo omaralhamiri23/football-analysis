@@ -9,3 +9,13 @@ This is my third project, after Carbon-footprint-tracker (www.rectifygo.com) and
 My goal is to learn how to work with real data and to build a small app that shows how players compare.
 
 I first built this project in a practice repo, and now I am rebuilding it here from the start, typing every line myself. I used an AI assistant for help when I got stuck.
+
+## Daily steps
+
+### Day 1 (2 December 2026)
+
+Today I started coding in Google Colab. I learned how to use print and variables to store a player's name, goals and matches.
+
+I added all 8 players one by one, and I typed every line myself.
+
+Notebook: [day1.ipynb](notebooks/day1.ipynb)
