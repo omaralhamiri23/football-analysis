@@ -23,3 +23,11 @@ Today I started coding in Google Colab. I learned how to use print and variables
 I added all 8 players one by one, and I typed every line myself.
 
 Notebook: [day1.ipynb](notebooks/day1.ipynb)
+
+### Day 2 (3 December 2026)
+
+Today I learned if / else. The program checks the goals per match and decides if a player is excellent or needs improvement.
+
+I did it for all 8 players, one by one, and I typed every line myself. I also wrote comments to explain my code.
+
+Notebook: [day2.ipynb](notebooks/day2.ipynb)
