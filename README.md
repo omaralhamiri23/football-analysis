@@ -31,3 +31,11 @@ Today I learned if / else. The program checks the goals per match and decides if
 I did it for all 8 players, one by one, and I typed every line myself. I also wrote comments to explain my code.
 
 Notebook: [day2.ipynb](notebooks/day2.ipynb)
+
+### Day 3 (4 December 2026)
+
+Today I learned lists. I put the names of all 8 players in one list, and I made two more lists for their goals and matches.
+
+I used the number of each player (it starts from 0) to get his name, goals and matches. I typed every line myself.
+
+Notebook: [day3.ipynb](notebooks/day3.ipynb)
