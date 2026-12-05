@@ -39,3 +39,11 @@ Today I learned lists. I put the names of all 8 players in one list, and I made 
 I used the number of each player (it starts from 0) to get his name, goals and matches. I typed every line myself.
 
 Notebook: [day3.ipynb](notebooks/day3.ipynb)
+
+### Day 4 (5 December 2026)
+
+Today I learned the for loop. It goes through the list of players one by one, so I wrote one cell instead of 8 cells like in day 1.
+
+I also used enumerate to get the number of each player, and I typed every line myself.
+
+Notebook: [day4.ipynb](notebooks/day4.ipynb)
