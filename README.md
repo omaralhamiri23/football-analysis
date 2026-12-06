@@ -47,3 +47,11 @@ Today I learned the for loop. It goes through the list of players one by one, so
 I also used enumerate to get the number of each player, and I typed every line myself.
 
 Notebook: [day4.ipynb](notebooks/day4.ipynb)
+
+### Day 5 (6 December 2026)
+
+Today I put everything together: lists, the for loop and if / else. I calculated the goals per match of every player, and the program decided who is excellent and who needs improvement.
+
+I also found the best player, which is Kane with 1.16 goals per match. I typed every line myself.
+
+Notebook: [day5.ipynb](notebooks/day5.ipynb)
