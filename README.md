@@ -12,7 +12,7 @@ I first built this project in a practice repo, and now I am rebuilding it here f
 
 ## Data
 
-The player numbers are in the file players.csv (goals and matches for 8 players, season 2025/26). I took the numbers from football stats websites, so they may not be exact.
+The player numbers are in the file players.csv (goals and matches for 8 players, season 2025/26, and 2025 for Messi because the MLS season is in one year). I took the numbers from football stats websites, so they may not be exact.
 
 ## Daily steps
 
