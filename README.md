@@ -55,3 +55,11 @@ Today I put everything together: lists, the for loop and if / else. I calculated
 I also found the best player, which is Kane with 1.16 goals per match. I typed every line myself.
 
 Notebook: [day5.ipynb](notebooks/day5.ipynb)
+
+### Day 6 (7 December 2026)
+
+Today I learned pandas. I read the players.csv file from this project, and the data came as a table with all 8 players.
+
+I made a new column for goals per match, and I sorted the table to find the best player. Kane is the first with 1.16. I typed every line myself.
+
+Notebook: [day6.ipynb](notebooks/day6.ipynb)
