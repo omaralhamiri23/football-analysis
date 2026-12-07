@@ -63,3 +63,11 @@ Today I learned pandas. I read the players.csv file from this project, and the d
 I made a new column for goals per match, and I sorted the table to find the best player. Kane is the first with 1.16. I typed every line myself.
 
 Notebook: [day6.ipynb](notebooks/day6.ipynb)
+
+### Day 7 (7 December 2026)
+
+Today I built my first web app with Streamlit. It shows the best player in a card and a table with all 8 players.
+
+I also made the page green like a football pitch, and I typed every line myself.
+
+App: [app.py](app.py)
