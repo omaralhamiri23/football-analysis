@@ -1,9 +1,27 @@
-name,club,position,league,season,goals,matches
-messi,Inter Miami,forward,MLS,2025,29,28
-yamal,Barcelona,forward,La Liga,2025/26,16,28
-mbappe,Real Madrid,forward,La Liga,2025/26,25,31
-haaland,Man City,forward,Premier League,2025/26,27,35
-kane,Bayern Munich,forward,Bundesliga,2025/26,36,31
-olise,Bayern Munich,midfielder,Bundesliga,2025/26,15,32
-lautaro,Inter,forward,Serie A,2025/26,17,30
-dembele,PSG,forward,Ligue 1,2025/26,10,22
+name,club,position,league,season,goals,matches,foot
+messi,Inter Miami,forward,MLS,2025,29,28,left
+yamal,Barcelona,forward,La Liga,2025/26,16,28,left
+mbappe,Real Madrid,forward,La Liga,2025/26,25,31,right
+haaland,Man City,forward,Premier League,2025/26,27,35,left
+kane,Bayern Munich,forward,Bundesliga,2025/26,36,31,right
+olise,Bayern Munich,midfielder,Bundesliga,2025/26,15,32,left
+lautaro,Inter,forward,Serie A,2025/26,17,30,right
+dembele,PSG,forward,Ligue 1,2025/26,10,22,both
+bouanga,LAFC,winger,MLS,2025,24,31,right
+surridge,Nashville SC,forward,MLS,2025,24,34,right
+dreyer,San Diego FC,winger,MLS,2025,19,34,left
+muriqi,Mallorca,forward,La Liga,2025/26,23,37,left
+budimir,Osasuna,forward,La Liga,2025/26,17,37,left
+ferran,Barcelona,forward,La Liga,2025/26,16,33,right
+thiago,Brentford,forward,Premier League,2025/26,22,38,right
+semenyo,Man City,winger,Premier League,2025/26,17,37,both
+watkins,Aston Villa,forward,Premier League,2025/26,16,37,right
+undav,Stuttgart,forward,Bundesliga,2025/26,19,29,right
+guirassy,Dortmund,forward,Bundesliga,2025/26,17,33,right
+schick,Bayer Leverkusen,forward,Bundesliga,2025/26,16,28,left
+malen,AS Roma,forward,Serie A,2025/26,14,18,right
+douvikas,Como,forward,Serie A,2025/26,14,38,right
+thuram,Inter,forward,Serie A,2025/26,13,29,right
+lepaul,Rennes,forward,Ligue 1,2025/26,21,34,right
+greenwood,Marseille,winger,Ligue 1,2025/26,16,32,both
+panichelli,Strasbourg,forward,Ligue 1,2025/26,16,27,right
