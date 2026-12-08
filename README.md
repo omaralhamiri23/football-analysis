@@ -71,3 +71,11 @@ Today I built my first web app with Streamlit. It shows the best player in a car
 I also made the page green like a football pitch, and I typed every line myself.
 
 App: [app.py](app.py)
+
+### Day 8 (8 December 2026)
+
+Today I added new things to my app. Now I can choose a league from the sidebar, and I can choose if the best player is by goals per match or by total goals.
+
+I also added a box with the color of the club of the best player, and I typed every line myself.
+
+App: [app.py](app.py)
