@@ -2,7 +2,7 @@
 
 I love football, and I am the captain of my school football team and of my football academy. That is why I decided to build this project.
 
-This is a small project where I compare 8 football players by their goals and matches. I am building it step by step with Python and pandas, and I write what I learn each day.
+This is a small project where I compare football players from six leagues by their goals and matches. I am building it step by step with Python and pandas, and I write what I learn each day.
 
 This is my third project, after Carbon-footprint-tracker (www.rectifygo.com) and my Columbia University summer Pre-College project.
 
@@ -12,7 +12,7 @@ I first built this project in a practice repo, and now I am rebuilding it here f
 
 ## Data
 
-The player numbers are in the file players.csv (goals and matches for 8 players, season 2025/26, and 2025 for Messi because the MLS season is in one year). I took the numbers from football stats websites, so they may not be exact.
+The player numbers are in the file players.csv (goals, matches and preferred foot for 26 players from six leagues, season 2025/26, and 2025 for the MLS players because the MLS season is in one year). I took the numbers from these websites: the MLS website (MLS), LaLigaStats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
 
 ## Daily steps
 
@@ -76,6 +76,14 @@ App: [app.py](app.py)
 
 Today I added new things to my app. Now I can choose a league from the sidebar, and I can choose if the best player is by goals per match or by total goals.
 
-I also added a box with the color of the club of the best player, and I typed every line myself.
+I also added a colored box for each player, with the color of his club, and I typed every line myself.
+
+App: [app.py](app.py)
+
+### Day 9 (8 December 2026)
+
+Today I added the preferred foot of each player, and a menu in the sidebar to choose the foot. I also added 18 new players, so now the app has 26 players from six leagues.
+
+I changed the name from Best player to Top scorer, and I typed every line myself.
 
 App: [app.py](app.py)
