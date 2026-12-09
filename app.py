@@ -34,17 +34,25 @@ st.write(f"We have here {len(df)} players from the top {df['league'].nunique()} 
 df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
-foot = st.sidebar.selectbox("Preferred foot", ["all", "right", "left", "both"])   # a menu in the sidebar for the foot
-if foot != "all":   # only filter when a specific foot is chosen
+view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot"])   # the main choice of the page
+if view == "Top scorer":   # the top scorer choices
+    mode = st.sidebar.radio("Top scorer by", ["Goals per match", "Total goals"])   # two choices in the sidebar
+    column = "rate" if mode == "Goals per match" else "goals"   # which column to sort by
+else:   # the foot choices
+    foot = st.sidebar.selectbox("Preferred foot", ["right", "left", "both"])   # which foot to show
     df = df[df["foot"] == foot]   # keep only the players with this foot
+    column = "rate"   # sort by goals per match
+
+
+   
 if df.empty:   # no players left after the filters
     st.warning("No players with this choice")   # a friendly message instead of an error
     st.stop()   # stop here, so the lines below do not run
-mode = st.sidebar.radio("Top scorer by", ["Goals per match", "Total goals"])   # two choices in the sidebar
-column = "rate" if mode == "Goals per match" else "goals"   # which column to sort by
-best = df.sort_values(column, ascending=False).iloc[0]   # the first row = the best player
-label = "Top scorer" if foot == "all" else f"Top scorer ({foot} foot)"   # show the chosen foot in the card title
-st.metric(label, best["name"], best[column])   # a card: label, name, number
+
+
+if view == "Top scorer":   # show the card only in this view
+    best = df.sort_values(column, ascending=False).iloc[0]   # the first row = the best player
+    st.metric("Top scorer", best["name"], best[column])   # a card: label, name, number
 
 table = df.sort_values(column, ascending=False).reset_index(drop=True)   # sort, then renumber the rows from 0
 table.index = table.index + 1   # start the numbers from 1
