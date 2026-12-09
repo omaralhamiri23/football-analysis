@@ -34,13 +34,17 @@ st.write(f"We have here {len(df)} players from the top {df['league'].nunique()} 
 df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
-view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Compare two players"])   # the main choice of the page (now with three choices)
+view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players"])   # the main choice of the page (now with four choices)
 if view == "Top scorer":   # the top scorer choices
     mode = st.sidebar.radio("Top scorer by", ["Goals per match", "Total goals"])   # two choices in the sidebar
     column = "rate" if mode == "Goals per match" else "goals"   # which column to sort by
 elif view == "Players by foot":   # the foot choices (now we can add a third choice later)
     foot = st.sidebar.selectbox("Preferred foot", ["right", "left", "both"])   # which foot to show
     df = df[df["foot"] == foot]   # keep only the players with this foot
+    column = "rate"   # sort by goals per match
+elif view == "Players by position":   # the position choices
+    position = st.sidebar.selectbox("Position", df["position"].unique())   # which position to show
+    df = df[df["position"] == position]   # keep only the players in this position
     column = "rate"   # sort by goals per match
 else:   # the compare choices
     names = list(df["name"])   # the names of the players in this league
