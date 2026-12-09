@@ -14,6 +14,14 @@ I first built this project in a practice repo, and now I am rebuilding it here f
 
 The player numbers are in the file players.csv (goals, matches and preferred foot for 26 players from six leagues, season 2025/26, and 2025 for the MLS players because the MLS season is in one year). I took the numbers from these websites: the MLS website (MLS), LaLigaStats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
 
+## How to run
+
+To run the app on my computer, I use this command in the Terminal:
+
+    python3 -m streamlit run app.py
+
+The app opens in my browser on localhost:8501. It is only on my computer for now.
+
 ## Daily steps
 
 ### Day 1 (2 December 2026)
