@@ -98,8 +98,7 @@ App: [app.py](app.py)
 
 ### Day 10 (9 December 2026)
 
-Today I changed the sidebar into a main menu called "What do you want to see?". Now I choose Top scorer or Players by foot, and the options for my choice appear under it.
-
-I also removed the Top scorer card from the foot view, and I typed every line myself.
+Today I changed the sidebar into a main menu called "What do you want to see?". Now I choose Top scorer, Players by foot, Players by position or Compare two players, and the options for my choice appear under it.
+I also added a bar chart, and I typed every line myself.
 
 App: [app.py](app.py)
