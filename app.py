@@ -84,9 +84,15 @@ if view == "Compare two players":   # show only the comparison in this view
     if first == second:   # the same player was chosen twice
         st.warning("Please choose two different players")   # a friendly message
         st.stop()   # stop here, so nothing else is shown
-    two = df[df["name"].isin([first, second])]   # keep only the two chosen players
+    two = df[df["name"].isin([first, second])].copy()   # keep only the two chosen players (a separate copy, so we can add a column)
     st.dataframe(two)   # a small table with only these two players
-    st.bar_chart(two.set_index("name")["rate"])   # two bars: the goals per match of each player
+    two["color"] = two["club"].map(colors)   # the club color of each of the two players
+    chart = alt.Chart(two).mark_bar().encode(   # a bar chart from the small table
+        x=alt.X("name", sort=None),   # the two player names
+        y="rate",   # goals per match
+        color=alt.Color("color", scale=None),   # use the club colors as they are
+    )
+    st.altair_chart(chart)   # show the chart on the page
     st.stop()   # stop here, so the big table, chart and boxes below do not run
 
 
