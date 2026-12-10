@@ -27,6 +27,15 @@ To run the app on my computer, I use this command in the Terminal:
 
 The app opens in my browser on localhost:8501. It is only on my computer for now.
 
+## What I learned
+
+- In Python, I learned variables, lists, loops and if/else. I also learned dictionaries, and I used one to keep the color of each club.
+- With pandas, I learned how to read a CSV file, choose only some players, sort them, and make a new column for goals per match.
+- With Streamlit, I learned how to make a web page with menus, a table, a bar chart and colored boxes.
+- I learned that football numbers are not always the same on every website, so I checked them myself and wrote my sources.
+- I learned how to save my work on GitHub step by step, and how to write about it in my own words.
+- The hardest part for me was understanding each piece of code and then typing it myself in my own file. Sometimes I typed something wrong, so I tried again many times until it worked. I also asked people who know more than me, so I could learn and get better.
+
 ## Daily steps
 
 ### Day 1 (2 December 2026)
