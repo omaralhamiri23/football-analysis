@@ -26,11 +26,33 @@ colors = {   # the color of each club
     "Marseille": "#2FAEE0",
     "Strasbourg": "#005BAC",
     "Rennes": "#C8102E",
+    "FC Dallas": "#BF0D3E",   # red
+    "Chelsea": "#034694",   # blue
+    "Napoli": "#12A0D7",   # light blue
+    "Auxerre": "#003A8C",   # dark blue
+    "Sporting CP": "#00A650",   # green
+    "Benfica": "#E30613",   # red
+    "Estoril Praia": "#003B7A",   # blue (their kit is yellow and blue, we use the dark one so    the white text is readable)
+    "CD Nacional": "#1A1A1A",   # black
+    "SC Braga": "#C8102E",   # red
+    "Cruzeiro": "#0033A0",   # blue
+    "Flamengo": "#B00020",   # red
+    "Palmeiras": "#006437",   # green
+    "Vasco da Gama": "#1A1A1A",   # black
+    "Al Nassr": "#1B2A6B",   # dark blue (their kit is yellow, but white text is not readable on yellow)
+    "Al Ahli": "#00704A",   # green
+    "Al Qadsiah": "#1A1A1A",   # dark (check the logo)
+    "Al Taawoun": "#D9531E",   # orange
+    "Al Ain": "#6B2C91",   # purple
+    "Al Wahda": "#7A1F2B",   # dark red (check the logo)
+    "Shabab Al Ahli": "#C8102E",   # red
+    "Al Dhafra": "#B8860B",   # dark gold (check the logo)
+    "Khor Fakkan": "#1A1A1A",   # dark (check the logo)
 }
 
 
 df = pd.read_csv("players.csv")   # the same file, now from this folder
-st.write(f"We have here {len(df)} players from the top {df['league'].nunique()} leagues")   # counts players and leagues from the file
+st.write(f"We have here {len(df)} players from {df['league'].nunique()} leagues")   # counts players and leagues from the file
 df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
