@@ -124,6 +124,8 @@ I added 4 new leagues: the Saudi, Emirati, Portuguese and Brazilian leagues.
 
 I also added the colors of 22 new clubs.
 
+I also colored the bars of the chart with the color of each club.
+
 I collected the players data myself, and I typed every line myself.
 
 App: [app.py](app.py)
