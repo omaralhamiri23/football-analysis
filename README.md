@@ -35,7 +35,15 @@ The app opens in my browser on localhost:8501. It is only on my computer for now
 - I learned that football numbers are not always the same on every website, so I checked them myself and wrote my sources.
 - I learned how to save my work on GitHub step by step, and how to write about it in my own words.
 - The hardest part for me was understanding each piece of code and then typing it myself in my own file. Sometimes I typed something wrong, so I tried again many times until it worked. I also asked people who know more than me, so I could learn and get better.
+  
+## Next ideas
 
+- Show match results and upcoming matches, using a free football data website.
+- Add links to the official websites where people can watch the matches.
+- Add a page with more player stats.
+- Learn a little machine learning, start with a simple model, and test it honestly.
+- Maybe put the app online later, when I am ready.
+  
 ## Daily steps
 
 ### Day 1 (2 December 2026)
