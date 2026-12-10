@@ -102,3 +102,14 @@ Today I changed the sidebar into a main menu called "What do you want to see?". 
 I also added a bar chart, and I typed every line myself.
 
 App: [app.py](app.py)
+
+### Day 11 (10 December 2026)
+
+Today I added 24 new players, so now I have 50 players in total.
+I added 4 new leagues: the Saudi, Emirati, Portuguese and Brazilian leagues.
+
+I also added the colors of 22 new clubs.
+
+I collected the players data myself, and I typed every line myself.
+
+App: [app.py](app.py)
