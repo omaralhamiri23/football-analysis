@@ -1,6 +1,6 @@
 # Football Analysis
 
-I love football, and I am the captain of my school football team and of my football academy. That is why I decided to build this project.
+I play football, and I am the captain of my school team and of my football academy. I also follow football news, players and clubs every day. This project comes from my love for the game, and I want to keep improving it as much as I can.
 
 This is a small project where I compare football players from ten leagues by their goals and matches. I am building it step by step with Python and pandas, and I write what I learn each day.
 
