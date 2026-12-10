@@ -1,6 +1,7 @@
 # Football Analysis app
 import streamlit as st      # the library that makes the web page
 import pandas as pd        # to read the players.csv file
+import altair as alt   # a chart tool that lets us use our own colors exactly
 
 st.title("Football Analysis")   # the big title of the page
 colors = {   # the color of each club
@@ -96,7 +97,13 @@ if view == "Top scorer":   # show the card only in this view
 table = df.sort_values(column, ascending=False).reset_index(drop=True)   # sort, then renumber the rows from 0
 table.index = table.index + 1   # start the numbers from 1
 st.dataframe(table)   # best player first, numbered 1, 2, 3...
-st.bar_chart(table.set_index("name")[column], sort=False)   # a bar chart: one bar per player, using the column we sorted by
+table["color"] = table["club"].map(colors)   # for each player, take the club color from the colors dictionary
+chart = alt.Chart(table).mark_bar().encode(   # a bar chart made from our table
+    x=alt.X("name", sort=None),   # player names, in the same order as the table
+    y=column,   # the numbers we chose
+    color=alt.Color("color", scale=None),   # use the colors from our column exactly as they are
+)
+st.altair_chart(chart)   # show the chart on the page
 for i, player in table.iterrows():   # go through the players one by one
     color = colors[player["club"]]   # the color of this player's club
     text = "black" if color == "#FFFFFF" else "white"   # dark text on a white box
