@@ -2,7 +2,7 @@
 
 I love football, and I am the captain of my school football team and of my football academy. That is why I decided to build this project.
 
-This is a small project where I compare football players from six leagues by their goals and matches. I am building it step by step with Python and pandas, and I write what I learn each day.
+This is a small project where I compare football players from ten leagues by their goals and matches. I am building it step by step with Python and pandas, and I write what I learn each day.
 
 This is my third project, after Carbon-footprint-tracker (www.rectifygo.com) and my Columbia University summer Pre-College project.
 
@@ -12,7 +12,7 @@ I first built this project in a practice repo, and now I am rebuilding it here f
 
 ## Data
 
-The player numbers are in the file players.csv (goals, matches and preferred foot for 26 players from six leagues, season 2025/26, and 2025 for the MLS players because the MLS season is in one year). I took the numbers from these websites: the MLS website (MLS), LaLigaStats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
+The player numbers are in the file players.csv (goals, matches and preferred foot for 50 players from ten leagues, season 2025/26, and 2025 for the MLS and Brazilian players because their seasons are in one year). I took the numbers from these websites: the MLS website (MLS), LaLiga Stats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). For the new players, I took the numbers from Transfermarkt, Sofascore, FBref, MyFootballFacts, WorldFootball and TNT Sports. For the Emirati league I also used the official ADNOC Pro League website, and for the Brazilian league I used the Brazilian Football Confederation website. For the Emirati league I had fewer sources, so those numbers may be less exact. I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
 
 ## How to run
 
