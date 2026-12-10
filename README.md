@@ -13,6 +13,11 @@ I first built this project in a practice repo, and now I am rebuilding it here f
 ## Data
 
 The player numbers are in the file players.csv (goals, matches and preferred foot for 50 players from ten leagues, season 2025/26, and 2025 for the MLS and Brazilian players because their seasons are in one year). I took the numbers from these websites: the MLS website (MLS), LaLiga Stats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). For the new players, I took the numbers from Transfermarkt, Sofascore, FBref, MyFootballFacts, WorldFootball and TNT Sports. For the Emirati league I also used the official ADNOC Pro League website, and for the Brazilian league I used the Brazilian Football Confederation website. For the Emirati league I had fewer sources, so those numbers may be less exact. I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
+## Screenshots
+
+![Top scorer view](screenshots/top-scorer.png)
+
+![Compare two players view](screenshots/compare.png)
 
 ## How to run
 
