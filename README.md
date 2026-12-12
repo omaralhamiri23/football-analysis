@@ -39,7 +39,6 @@ The app opens in my browser on localhost:8501. It is only on my computer for now
 ## Next ideas
 
 - Show match results and upcoming matches, using a free football data website.
-- Add links to the official websites where people can watch the matches.
 - Add a page with more player stats.
 - Learn a little machine learning, start with a simple model, and test it honestly.
 - Maybe put the app online later, when I am ready.
