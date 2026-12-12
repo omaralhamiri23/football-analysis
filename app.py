@@ -68,7 +68,7 @@ st.write(f"We have here {len(df)} players from {df['league'].nunique()} leagues"
 df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
-view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players", "Where to watch"])   # the main choice of the page (now with five choices)
+view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players", "Where to watch", "League stats"])   # the main choice of the page (now with six choices)
 if view == "Top scorer":   # the top scorer choices
     mode = st.sidebar.radio("Top scorer by", ["Goals per match", "Total goals"])   # two choices in the sidebar
     column = "rate" if mode == "Goals per match" else "goals"   # which column to sort by
@@ -81,6 +81,8 @@ elif view == "Players by position":   # the position choices
     df = df[df["position"] == position]   # keep only the players in this position
     column = "rate"   # sort by goals per match
 elif view == "Where to watch":   # the new page
+    column = "rate"   # not used on this page, but the code below expects a column
+elif view == "League stats":   # the stats page
     column = "rate"   # not used on this page, but the code below expects a column
 else:   # the compare choices
     names = list(df["name"])   # the names of the players in this league
@@ -96,6 +98,12 @@ if df.empty:   # no players left after the filters
 if view == "Where to watch":   # the new page
     st.write(f"The official website of the {league}:")   # a short sentence with the league name
     st.markdown(f"[Open the website]({sites[league]})")   # a clickable link, taken from the sites dictionary
+    st.stop()   # stop here, so the table and the charts are not shown
+if view == "League stats":   # the stats page
+    st.metric("Total goals", df["goals"].sum())   # all the goals of the players in this league
+    st.metric("Average goals per match", round(df["rate"].mean(), 2))   # the average of the rate column
+    by_club = df.groupby("club")["goals"].sum()   # groups the players by club and adds up their goals
+    st.metric("Club with most goals (our players)", by_club.idxmax())   # the club with the highest total
     st.stop()   # stop here, so the table and the charts are not shown
 if view == "Compare two players":   # show only the comparison in this view
     if first == second:   # the same player was chosen twice
