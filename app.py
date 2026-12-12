@@ -51,13 +51,24 @@ colors = {   # the color of each club
     "Khor Fakkan": "#1A1A1A",   # dark (check the logo)
 }
 
-
+sites = {   # the official website of each league
+    "Premier League": "https://www.premierleague.com",
+    "La Liga": "https://www.laliga.com",
+    "Serie A": "https://www.legaseriea.it",
+    "Bundesliga": "https://www.bundesliga.com",
+    "Ligue 1": "https://www.ligue1.com",
+    "MLS": "https://www.mlssoccer.com",
+    "Saudi Pro League": "https://www.spl.com.sa",
+    "ADNOC Pro League": "https://www.uaeproleague.ae",
+    "Primeira Liga": "https://ligaportugal.pt",
+    "Brasileirao Serie A": "https://www.cbf.com.br",
+}
 df = pd.read_csv("players.csv")   # the same file, now from this folder
 st.write(f"We have here {len(df)} players from {df['league'].nunique()} leagues")   # counts players and leagues from the file
 df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
-view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players"])   # the main choice of the page (now with four choices)
+view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players", "Where to watch"])   # the main choice of the page (now with five choices)
 if view == "Top scorer":   # the top scorer choices
     mode = st.sidebar.radio("Top scorer by", ["Goals per match", "Total goals"])   # two choices in the sidebar
     column = "rate" if mode == "Goals per match" else "goals"   # which column to sort by
@@ -69,6 +80,8 @@ elif view == "Players by position":   # the position choices
     position = st.sidebar.selectbox("Position", df["position"].unique())   # which position to show
     df = df[df["position"] == position]   # keep only the players in this position
     column = "rate"   # sort by goals per match
+elif view == "Where to watch":   # the new page
+    column = "rate"   # not used on this page, but the code below expects a column
 else:   # the compare choices
     names = list(df["name"])   # the names of the players in this league
     first = st.sidebar.selectbox("First player", names)   # choose the first player
@@ -80,6 +93,10 @@ else:   # the compare choices
 if df.empty:   # no players left after the filters
     st.warning("No players with this choice")   # a friendly message instead of an error
     st.stop()   # stop here, so the lines below do not run
+if view == "Where to watch":   # the new page
+    st.write(f"The official website of the {league}:")   # a short sentence with the league name
+    st.markdown(f"[Open the website]({sites[league]})")   # a clickable link, taken from the sites dictionary
+    st.stop()   # stop here, so the table and the charts are not shown
 if view == "Compare two players":   # show only the comparison in this view
     if first == second:   # the same player was chosen twice
         st.warning("Please choose two different players")   # a friendly message
