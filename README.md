@@ -137,3 +137,13 @@ I also colored the bars of the chart with the color of each club.
 I collected the players data myself, and I typed every line myself.
 
 App: [app.py](app.py)
+
+### Day 12 (12 December 2026)
+
+I added a new page called "Where to watch".
+
+The page shows the official website link of the league you choose. I did not use any unofficial websites.
+
+I tested all ten links myself and they all work.
+
+App: [app.py](app.py)
