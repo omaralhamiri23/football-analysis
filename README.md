@@ -176,3 +176,11 @@ I think the reason is that I have very little data (only 50 players, and only 10
 So I do not use the model in the app to make predictions. I will try again later with more players and different types of players.
 
 Practice file: [model.py](model.py)
+
+I added a new page to the app called "AI experiment".
+
+The page shows a small table with the results of my experiment. The lower the number, the better.
+
+The page does not predict the goals of any player. The model is not good enough yet, and the page says this clearly.
+
+App: [app.py](app.py)
