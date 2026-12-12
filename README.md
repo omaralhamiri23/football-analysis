@@ -145,4 +145,10 @@ The page shows the official website link of the league you choose. I did not use
 
 I tested all ten links myself and they all work.
 
+I added another page called "League stats".
+
+The page shows the total number of goals, the average number of goals per match, and the club that scored the most goals among my players.
+
+I learned how to use groupby in pandas.
+
 App: [app.py](app.py)
