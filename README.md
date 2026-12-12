@@ -152,3 +152,27 @@ The page shows the total number of goals, the average number of goals per match,
 I learned how to use groupby in pandas.
 
 App: [app.py](app.py)
+
+I installed the scikit-learn library to start learning about AI.
+
+I did not change the app. 
+
+Instead, I started learning and experimenting in a separate Python file called model.py.
+
+The model tries to predict how many goals a player might score based on the number of matches they have played.
+
+I split my 50 players into two groups: 40 players to train the model and 10 players to test it.
+
+On the test players, the model was wrong by about 4.8 goals on average.
+
+I also tried a very simple guess, the same average number of goals for every player. It was wrong by about 4.9 goals, which is almost the same.
+
+I also tried adding two more things to the model: the player's position and foot. 
+
+I hoped it would get better, but the mistake became 4.93 goals, so there was no real improvement.
+
+I think the reason is that I have very little data (only 50 players, and only 10 in the test), and they are all top scorers, so the model does not see the full picture.
+
+So I do not use the model in the app to make predictions. I will try again later with more players and different types of players.
+
+Practice file: [model.py](model.py)
