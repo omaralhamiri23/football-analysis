@@ -184,3 +184,35 @@ The page shows a small table with the results of my experiment. The lower the nu
 The page does not predict the goals of any player. The model is not good enough yet, and the page says this clearly.
 
 App: [app.py](app.py)
+
+## Day 13 (15 December 2026)
+
+I added 50 more players, 5 from each league.
+
+Now I have 100 players, 10 from each league.
+
+This time I tried to include different types of players, not only the top scorers.
+
+I wrote the numbers by hand from screenshots of football stats websites.
+
+Some of the new players scored only a few goals, like Pedri (2 goals) and Tadic (1 goal).
+
+Then I ran model.py again with all 100 players.
+
+This time 80 players trained the model and 20 players tested it.
+
+The model with matches only was wrong by about 6.68 goals. The simple guess was wrong by about 7.33 goals, so the model is now a little better than the guess.
+
+Adding position and foot helped the most this time. The mistake became 6.08 goals.
+
+I cannot compare these numbers directly with the first try. The test players are different and the data is more varied, so the mistakes are bigger.
+
+Also, 20 test players are still very few. A different split could give a different result, so this is not proof yet.
+
+I updated the "AI experiment" page in the app to show both tries in one table. I still do not use the model to predict goals.
+
+I also fixed a problem with the club colors. Clubs that are not in my color list now get a gray color, so the app does not crash.
+
+App: [app.py](app.py)
+
+Practice file: [model.py](model.py)
