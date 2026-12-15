@@ -40,7 +40,7 @@ The app opens in my browser on localhost:8501. It is only on my computer for now
 
 - Show match results and upcoming matches, using a free football data website.
 - Add a page with more player stats.
-- Try the AI experiment again later with more players and different types of players, to see if the model gets better.
+- Try the AI experiment again with more details about each player, like shots, minutes played and assists.
 - Maybe put the app online later, when I am ready.
   
 ## Daily steps
