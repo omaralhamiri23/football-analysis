@@ -110,11 +110,12 @@ if view == "League stats":   # the stats page
 if view == "AI experiment": 
     results = pd.DataFrame({   # the numbers we got from model.py, written by hand
         "Model": ["Matches only", "Naive guess (same average for everyone)", "Matches + position + foot"],   # the three tries
-        "Average mistake (goals)": [4.8, 4.9, 4.93],   # the three mistakes, in the same order
-    })
+        "50 players (mistake in goals)": [4.8, 4.9, 4.93],   # first try, from model.py
+        "100 players (mistake in goals)": [6.68, 7.33, 6.08],   # second try, with more players
+})
     st.dataframe(results)   # show the results as a small table  
-    st.write("Each number is how many goals the model was wrong by, on average, on 10 test players. Lower is better.")   # explains the table above
-    st.warning("This is only a small experiment. I have only 50 players and they are all top scorers, so I do not use the model to predict goals.")   # the honest limits of the experiment
+    st.write("Each number is how many goals the model was wrong by, on average, on the test players (10 in the first try, 20 in the second). Lower is better.")   # explains the table above
+    st.warning("TThis is only a small experiment. Even with 100 players, some of them are still top scorers and I tested on only 20 players, so I do not use the model to predict goals.")   # the honest limits of the experiment
     st.stop()   # do not show the table and chart below
 if view == "Compare two players":   # show only the comparison in this view
     if first == second:   # the same player was chosen twice
@@ -122,7 +123,7 @@ if view == "Compare two players":   # show only the comparison in this view
         st.stop()   # stop here, so nothing else is shown
     two = df[df["name"].isin([first, second])].copy()   # keep only the two chosen players (a separate copy, so we can add a column)
     st.dataframe(two)   # a small table with only these two players
-    two["color"] = two["club"].map(colors)   # the club color of each of the two players
+    two["color"] = two["club"].map(colors).fillna("#888888")   # the club color of each of the two players
     chart = alt.Chart(two).mark_bar().encode(   # a bar chart from the small table
         x=alt.X("name", sort=None),   # the two player names
         y="rate",   # goals per match
@@ -139,7 +140,7 @@ if view == "Top scorer":   # show the card only in this view
 table = df.sort_values(column, ascending=False).reset_index(drop=True)   # sort, then renumber the rows from 0
 table.index = table.index + 1   # start the numbers from 1
 st.dataframe(table)   # best player first, numbered 1, 2, 3...
-table["color"] = table["club"].map(colors)   # for each player, take the club color from the colors dictionary
+table["color"] = table["club"].map(colors).fillna("#888888")   # for each player, take the club color from the colors dictionary
 chart = alt.Chart(table).mark_bar().encode(   # a bar chart made from our table
     x=alt.X("name", sort=None),   # player names, in the same order as the table
     y=column,   # the numbers we chose
@@ -147,6 +148,6 @@ chart = alt.Chart(table).mark_bar().encode(   # a bar chart made from our table
 )
 st.altair_chart(chart)   # show the chart on the page
 for i, player in table.iterrows():   # go through the players one by one
-    color = colors[player["club"]]   # the color of this player's club
+    color = colors.get(player["club"], "#888888")   # use gray if the club is not in the colors list
     text = "black" if color == "#FFFFFF" else "white"   # dark text on a white box
     st.markdown(f"<h4 style='background-color:{color}; padding:8px; border-radius:8px; color:{text}; text-align:center'>{player['name']} - {player['club']}</h4>", unsafe_allow_html=True)   # a colored box for this player
