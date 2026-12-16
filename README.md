@@ -216,3 +216,29 @@ I also fixed a problem with the club colors. Clubs that are not in my color list
 App: [app.py](app.py)
 
 Practice file: [model.py](model.py)
+
+## Day 14 (16 December 2026)
+
+Today I added 30 players who scored zero goals.
+
+They are 20 goalkeepers and 10 defenders, two goalkeepers and one defender from each league.
+
+Now I have 130 players, 13 from each of the 10 leagues.
+
+Then I ran model.py again. This time 104 players trained the model and 26 players tested it.
+
+The model with matches only was wrong by about 7.59 goals. The simple guess was wrong by about 8.07 goals.
+
+Adding position and foot helped a lot. The mistake became 4.05 goals.
+
+I think position helped so much because the 20 goalkeepers and 10 defenders all scored zero. This is an easy pattern to guess, so it does not mean the model can predict goals for forwards.
+
+I cannot compare these numbers directly with the earlier tries, because the test players are different each time.
+
+Also, 26 test players are still very few, so this is not proof.
+
+I updated the "AI experiment" page in the app to show all three tries in one table. I still do not use the model to predict goals.
+
+App: [app.py](app.py)
+
+Practice file: [model.py](model.py)
