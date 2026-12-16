@@ -112,10 +112,11 @@ if view == "AI experiment":
         "Model": ["Matches only", "Naive guess (same average for everyone)", "Matches + position + foot"],   # the three tries
         "50 players (mistake in goals)": [4.8, 4.9, 4.93],   # first try, from model.py
         "100 players (mistake in goals)": [6.68, 7.33, 6.08],   # second try, with more players
+        "130 players (mistake in goals)": [7.59, 8.07, 4.05],   # third try, with goalkeepers and defenders
 })
     st.dataframe(results)   # show the results as a small table  
-    st.write("Each number is how many goals the model was wrong by, on average, on the test players (10 in the first try, 20 in the second). Lower is better.")   # explains the table above
-    st.warning("TThis is only a small experiment. Even with 100 players, some of them are still top scorers and I tested on only 20 players, so I do not use the model to predict goals.")   # the honest limits of the experiment
+    st.write("Each number is how many goals the model was wrong by, on average, on the test players (10 in the first try, 20 in the second, 26 in the third). Lower is better.")   # explains the table above
+    st.warning("This is only a small experiment. In the third try, 30 of my 130 players scored zero goals, and 20 of them are goalkeepers. The model learned that position matters, but that is easy to guess. I tested on only 26 players, so I do not use the model to predict goals.")   # the honest limits of the experiment
     st.stop()   # do not show the table and chart below
 if view == "Compare two players":   # show only the comparison in this view
     if first == second:   # the same player was chosen twice
