@@ -42,6 +42,7 @@ The app opens in my browser on localhost:8501. It is only on my computer for now
 - Add a page with more player stats.
 - Try the AI experiment again with more details about each player, like shots, minutes played and assists.
 - Maybe put the app online later, when I am ready.
+- Add more players who are not goalkeepers but scored very few goals, so the test is harder.
   
 ## Daily steps
 
