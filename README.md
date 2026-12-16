@@ -12,7 +12,7 @@ I first built this project in a practice repo, and now I am rebuilding it here f
 
 ## Data
 
-The player numbers are in the file players.csv (goals, matches and preferred foot for 50 players from ten leagues, season 2025/26, and 2025 for the MLS and Brazilian players because their seasons are in one year). I took the numbers from these websites: the MLS website (MLS), LaLiga Stats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). For the new players, I took the numbers from Transfermarkt, Sofascore, FBref, MyFootballFacts, WorldFootball and TNT Sports. For the Emirati league I also used the official ADNOC Pro League website, and for the Brazilian league I used the Brazilian Football Confederation website. For the Emirati league I had fewer sources, so those numbers may be less exact. I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
+The player numbers are in the file players.csv (goals, matches and preferred foot for 130 players from ten leagues, season 2025/26, and 2025 for the MLS and Brazilian players because their seasons are in one year). I took the numbers from these websites: the MLS website (MLS), LaLiga Stats and TNT Sports (La Liga), TNT Sports and Transfermarkt (Premier League and Serie A), the Bundesliga website (Bundesliga), and Transfermarkt and TNT Sports (Ligue 1). For the new players, I took the numbers from Transfermarkt, Sofascore, FBref, MyFootballFacts, WorldFootball and TNT Sports. For the Emirati league I also used the official ADNOC Pro League website, and for the Brazilian league I used the Brazilian Football Confederation website. For the Emirati league I had fewer sources, so those numbers may be less exact. I checked them myself, but they may not be exact. Two players moved clubs during the season: Semenyo (Bournemouth to Man City) and Lepaul (Angers to Rennes). In the file I wrote their current club.
 ## Screenshots
 
 ![Top scorer view](screenshots/top-scorer.png)
@@ -34,6 +34,7 @@ The app opens in my browser on localhost:8501. It is only on my computer for now
 - With Streamlit, I learned how to make a web page with menus, a table, a bar chart and colored boxes.
 - I learned that football numbers are not always the same on every website, so I checked them myself and wrote my sources.
 - I learned how to save my work on GitHub step by step, and how to write about it in my own words.
+- With scikit-learn, I learned how to split players into training and test groups, and how to compare a model with a simple guess. I also learned that a better number does not always mean a better model.
 - The hardest part for me was understanding each piece of code and then typing it myself in my own file. Sometimes I typed something wrong, so I tried again many times until it worked. I also asked people who know more than me, so I could learn and get better.
   
 ## Next ideas
