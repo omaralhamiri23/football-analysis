@@ -162,5 +162,9 @@ chart = alt.Chart(table).mark_bar().encode(   # a bar chart made from our table
 st.altair_chart(chart)   # show the chart on the page
 for i, player in table.iterrows():   # go through the players one by one
     color = colors.get(player["club"], "#888888")   # use gray if the club is not in the colors list
-    text = "black" if color == "#FFFFFF" else "white"   # dark text on a white box
+    r = int(color[1:3], 16)   # the red part of the hex color, as a number
+    g = int(color[3:5], 16)   # the green part
+    b = int(color[5:7], 16)   # the blue part
+    light = 0.299 * r + 0.587 * g + 0.114 * b   # how bright the color looks to the eye
+    text = "black" if light > 150 else "white"   # dark text on light colors
     st.markdown(f"<h4 style='background-color:{color}; padding:8px; border-radius:8px; color:{text}; text-align:center'>{player['name']} - {player['club']}</h4>", unsafe_allow_html=True)   # a colored box for this player
