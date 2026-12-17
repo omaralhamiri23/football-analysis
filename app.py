@@ -64,7 +64,8 @@ sites = {   # the official website of each league
     "Brasileirao Serie A": "https://www.cbf.com.br",
 }
 df = pd.read_csv("players.csv")   # the same file, now from this folder
-st.write(f"We have here {len(df)} players from {df['league'].nunique()} leagues")   # counts players and leagues from the file
+st.markdown(f"<h2 style='background-color:#14532d; color:white; padding:14px; border-radius:8px; margin-bottom:16px'>{len(df)} players from {df['league'].nunique()} leagues</h2>", unsafe_allow_html=True)   # a green banner with the counts
+# st.write(f"We have here {len(df)} players from {df['league'].nunique()} leagues")   # counts players and leagues from the file
 df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
