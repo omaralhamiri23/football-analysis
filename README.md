@@ -273,4 +273,7 @@ The page needs a free key from football-data.org. I keep the key in a private fi
 
 I only took ideas for the colors and the layout. I did not copy any content from those websites.
 
+In the evening I published the app online with Streamlit Community Cloud, so anyone can open it with the link at the top.
+The API key is not in my code. I put it in a private place in the app settings.
+
 App: [app.py](app.py)
