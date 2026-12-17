@@ -248,3 +248,19 @@ I updated the "AI experiment" page in the app to show all three tries in one tab
 App: [app.py](app.py)
 
 Practice file: [model.py](model.py)
+
+## Day 15 (17 December 2026)
+
+Today I worked on the design of the app. I wanted it to look more like the sports websites I follow.
+
+I added a green banner at the top that shows the number of players and leagues.
+
+I added three cards for the top three players. Each card uses the color of the player's club.
+
+Some club colors were light, so the white text was hard to read. Now light colors get dark text and dark colors get white text.
+
+I also added a "Menu" title to the sidebar and took new screenshots.
+
+I only took ideas for the colors and the layout. I did not copy any content from those websites.
+
+App: [app.py](app.py)
