@@ -261,6 +261,14 @@ Some club colors were light, so the white text was hard to read. Now light color
 
 I also added a "Menu" title to the sidebar and took new screenshots.
 
+I made the background a little darker green.
+
+I also added a new page called "Match results". It shows the last 10 finished matches of 12 competitions, like the Premier League and La Liga. The data comes from football-data.org. It is not my own data.
+
+The free plan does not have every league. MLS and the Saudi league are not in it, so this page has different competitions from my players file.
+
+The page needs a free key from football-data.org. I keep the key in a private file on my computer, and it is not on GitHub. Without a key, this page shows a message and the rest of the app still works.
+
 I only took ideas for the colors and the layout. I did not copy any content from those websites.
 
 App: [app.py](app.py)
