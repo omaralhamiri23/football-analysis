@@ -138,6 +138,17 @@ if view == "Compare two players":   # show only the comparison in this view
 if view == "Top scorer":   # show the card only in this view
     best = df.sort_values(column, ascending=False).iloc[0]   # the first row = the best player
     st.metric("Top scorer", best["name"], best[column])   # a card: label, name, number
+    top3 = df.sort_values(column, ascending=False).head(3)   # the three best players
+    cols = st.columns(3)   # three columns side by side
+    for n in range(len(top3)):   # go through the three players
+        player = top3.iloc[n]   # the player number n (0, 1, 2)
+        color = colors.get(player["club"], "#888888")   # the club color, gray if the club is missing
+        r = int(color[1:3], 16)   # the red part of the hex color, as a number
+        g = int(color[3:5], 16)   # the green part
+        b = int(color[5:7], 16)   # the blue part
+        light = 0.299 * r + 0.587 * g + 0.114 * b   # how bright the color looks to the eye
+        text = "black" if light > 150 else "white"   # dark text on light colors
+        cols[n].markdown(f"<div style='background-color:{color}; color:{text}; padding:14px; border-radius:8px; text-align:center'>#{n + 1}<br><b>{player['name']}</b><br>{player['club']}<br>{player[column]}</div>", unsafe_allow_html=True)   # a colored card for this player
 
 table = df.sort_values(column, ascending=False).reset_index(drop=True)   # sort, then renumber the rows from 0
 table.index = table.index + 1   # start the numbers from 1
