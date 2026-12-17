@@ -2,6 +2,7 @@
 import streamlit as st      # the library that makes the web page
 import pandas as pd        # to read the players.csv file
 import altair as alt   # a chart tool that lets us use our own colors exactly
+import requests   # lets Python talk to websites
 
 st.title("Football Analysis")   # the big title of the page
 colors = {   # the color of each club
@@ -70,7 +71,30 @@ df["rate"] = (df["goals"] / df["matches"]).round(2)   # goals per match
 st.sidebar.header("Menu")   # a title at the top of the sidebar
 league = st.sidebar.selectbox("League", df["league"].unique())   # a menu in the sidebar with the leagues
 df = df[df["league"] == league]   # keep only the players of the chosen league
-view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players", "Where to watch", "League stats", "AI experiment"])  # new choice at the end
+competitions = {   # the free competitions: the name we show -> the code the API uses
+    "Premier League": "PL",
+    "La Liga": "PD",
+    "Bundesliga": "BL1",
+    "Serie A": "SA",
+    "Ligue 1": "FL1",
+    "Championship": "ELC",
+    "Eredivisie": "DED",
+    "Primeira Liga": "PPL",
+    "Brazilian Serie A": "BSA",
+    "Champions League": "CL",
+    "European Championship": "EC",
+    "World Cup": "WC",
+}
+
+@st.cache_data(ttl=600)   # remember the answer for 10 minutes, so we do not call the API too often
+def get_matches(code):   # ask the API for the finished matches of one competition
+    key = st.secrets["football_data_key"]   # our private key, read from the secrets file
+    url = f"https://api.football-data.org/v4/competitions/{code}/matches?status=FINISHED"   # the address of the data
+    answer = requests.get(url, headers={"X-Auth-Token": key}, timeout=10)   # send the request with our key
+    if answer.status_code != 200:   # 200 means everything went well
+        return None   # no data, the page will show a message instead
+    return answer.json()["matches"]   # the list of matches
+view = st.sidebar.radio("What do you want to see?", ["Top scorer", "Players by foot", "Players by position", "Compare two players", "Where to watch", "League stats", "Match results", "AI experiment"])  # new choice at the end
 if view == "Top scorer":   # the top scorer choices
     mode = st.sidebar.radio("Top scorer by", ["Goals per match", "Total goals"])   # two choices in the sidebar
     column = "rate" if mode == "Goals per match" else "goals"   # which column to sort by
@@ -85,6 +109,9 @@ elif view == "Players by position":   # the position choices
 elif view == "Where to watch":   # the new page
     column = "rate"   # not used on this page, but the code below expects a column
 elif view == "League stats":   # the stats page
+    column = "rate"   # not used on this page, but the code below expects a column
+elif view == "Match results":   # the match results page
+    competition = st.sidebar.selectbox("Competition", list(competitions))   # choose one of the free competitions
     column = "rate"   # not used on this page, but the code below expects a column
 elif view == "AI experiment":   # the new page
     column = "rate"   # same as the other pages, so the code below still works
@@ -109,6 +136,31 @@ if view == "League stats":   # the stats page
     by_club = df.groupby("club")["goals"].sum()   # groups the players by club and adds up their goals
     st.metric("Club with most goals (our players)", by_club.idxmax())   # the club with the highest total
     st.stop()   # stop here, so the table and the charts are not shown
+if view == "Match results":   # the match results page
+    st.subheader(f"Latest results: {competition}")   # a title with the competition name
+    try:   # try to get the matches
+        matches = get_matches(competitions[competition])   # the code of the chosen competition goes to the function
+    except Exception:   # this happens, for example, if the secret key is missing
+        st.warning("I could not read the API key, so I cannot load the results.")   # a friendly message
+        st.stop()   # stop here
+    if matches is None:   # the API did not send data
+        st.warning("No results for this competition (it may not be in the free plan, or I sent too many requests).")   # a friendly message
+        st.stop()   # stop here
+    if len(matches) == 0:   # the competition exists, but no match is finished yet
+        st.info("No finished matches yet.")   # a friendly message
+        st.stop()   # stop here
+    rows = []   # an empty list, we will add one row for each match
+    for match in matches[-10:][::-1]:   # the last 10 matches, newest first
+        score = match["score"]["fullTime"]   # the final score of the match
+        rows.append({   # add one row for this match
+            "Date": match["utcDate"][:10],   # only the date, without the time
+            "Home": match["homeTeam"]["name"],   # the home team
+            "Score": f"{score['home']} - {score['away']}",   # the final score
+            "Away": match["awayTeam"]["name"],   # the away team
+        })
+    st.dataframe(pd.DataFrame(rows), hide_index=True)   # show the matches as a table
+    st.caption("Data: football-data.org")   # say where the data comes from
+    st.stop()   # stop here, so the big table is not shown
 if view == "AI experiment": 
     results = pd.DataFrame({   # the numbers we got from model.py, written by hand
         "Model": ["Matches only", "Naive guess (same average for everyone)", "Matches + position + foot"],   # the three tries
